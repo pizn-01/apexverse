@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
+import DiscordFloatingButton from "@/components/DiscordFloatingButton";
 import HomePage from "@/pages/HomePage";
 import AboutPage from "@/pages/AboutPage";
 import ServicesPage from "@/pages/ServicesPage";
@@ -15,6 +16,7 @@ import PaymentPlansPage from "@/pages/PaymentPlansPage";
 import PortfolioPage from "@/pages/PortfolioPage";
 import PoliciesPage from "@/pages/PoliciesPage";
 import ContactPage from "@/pages/ContactPage";
+import TestimonialsAdminPage from "@/pages/TestimonialsAdminPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +32,7 @@ function Router() {
       <Route path="/portfolio" component={PortfolioPage} />
       <Route path="/policies" component={PoliciesPage} />
       <Route path="/contact" component={ContactPage} />
+      <Route path="/admin/testimonials" component={TestimonialsAdminPage} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -45,6 +48,7 @@ function App() {
             <Router />
           </main>
           <Footer />
+          <DiscordFloatingButton />
         </div>
         <Toaster />
       </TooltipProvider>

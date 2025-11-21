@@ -1,4 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import AnimatedHero from "@/components/layout/AnimatedHero";
+import { RevealGroup, RevealItem } from "@/components/layout/Reveal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,16 +68,16 @@ const fullServiceIncludes = [
 export default function ServicesPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-services-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-services-title">
             Our Services
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-white/90 leading-relaxed max-w-2xl mx-auto">
             The goal of our services is to serve YOU, the Author, in any way that we can. Let us help ease the stress of the details so you can focus on what you do best, writing!
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">
@@ -88,8 +90,9 @@ export default function ServicesPage() {
             </TabsList>
 
             <TabsContent value="overview" className="space-y-8">
-              <div className="grid md:grid-cols-3 gap-8">
-                <Card className="hover-elevate transition-all">
+              <RevealGroup className="grid md:grid-cols-3 gap-8">
+                <RevealItem>
+                <Card className="hover-elevate transition-all bg-card border border-card-border shadow-sm">
                   <CardHeader>
                     <CardTitle className="font-serif text-2xl">À La Carte</CardTitle>
                     <CardDescription className="text-base leading-relaxed">
@@ -102,8 +105,9 @@ export default function ServicesPage() {
                     </Button>
                   </CardContent>
                 </Card>
-
-                <Card className="hover-elevate transition-all">
+                </RevealItem>
+                <RevealItem>
+                <Card className="hover-elevate transition-all bg-card border border-card-border shadow-sm">
                   <CardHeader>
                     <CardTitle className="font-serif text-2xl">Launch Kits</CardTitle>
                     <CardDescription className="text-base leading-relaxed">
@@ -116,8 +120,9 @@ export default function ServicesPage() {
                     </Button>
                   </CardContent>
                 </Card>
-
-                <Card className="hover-elevate transition-all">
+                </RevealItem>
+                <RevealItem>
+                <Card className="hover-elevate transition-all bg-card border border-card-border shadow-sm">
                   <CardHeader>
                     <CardTitle className="font-serif text-2xl">Full Service</CardTitle>
                     <CardDescription className="text-base leading-relaxed">
@@ -130,11 +135,12 @@ export default function ServicesPage() {
                     </Button>
                   </CardContent>
                 </Card>
-              </div>
+                </RevealItem>
+              </RevealGroup>
             </TabsContent>
 
             <TabsContent value="alacarte">
-              <Card>
+              <Card className="bg-card border border-card-border shadow-sm">
                 <CardHeader>
                   <CardTitle className="font-serif text-3xl">À La Carte Services</CardTitle>
                   <CardDescription className="text-base">
@@ -163,7 +169,7 @@ export default function ServicesPage() {
 
             <TabsContent value="kits">
               <div className="grid md:grid-cols-2 gap-8">
-                <Card>
+                <Card className="bg-card border border-card-border shadow-sm">
                   <CardHeader>
                     <CardTitle className="font-serif text-3xl">Basic Kit</CardTitle>
                     <div className="text-4xl font-bold text-primary mt-4">$499</div>
@@ -191,7 +197,7 @@ export default function ServicesPage() {
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="bg-card border border-card-border shadow-sm">
                   <CardHeader>
                     <CardTitle className="font-serif text-3xl">Standard Kit</CardTitle>
                     <div className="text-4xl font-bold text-primary mt-4">$998</div>
@@ -222,7 +228,7 @@ export default function ServicesPage() {
             </TabsContent>
 
             <TabsContent value="fullservice">
-              <Card>
+              <Card className="bg-card border border-card-border shadow-sm">
                 <CardHeader>
                   <CardTitle className="font-serif text-3xl">Full Service Contract</CardTitle>
                   <div className="text-4xl font-bold text-primary mt-4">$2,500/month</div>

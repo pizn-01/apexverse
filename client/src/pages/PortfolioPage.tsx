@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
+import AnimatedHero from "@/components/layout/AnimatedHero";
 import { Badge } from "@/components/ui/badge";
+import { RevealGroup, RevealItem } from "@/components/layout/Reveal";
 import { X } from "lucide-react";
+import PortfolioItem from "@/components/layout/PortfolioItem";
 
 import img1 from "@assets/IMG_1257_1762042711443.jpg";
 import img2 from "@assets/IMG_1260_1762042711444.jpg";
@@ -18,24 +21,53 @@ import img12 from "@assets/IMG_1273_1762042711448.jpg";
 import img13 from "@assets/IMG_1274_1762042711449.jpg";
 import img14 from "@assets/IMG_1275_1762042711449.jpg";
 
+// Pair line art with corresponding full art
 const portfolioItems = [
-  { id: 1, src: img1, category: "Character Art", title: "Character Scene 1" },
-  { id: 2, src: img2, category: "Character Art", title: "Character Scene 2" },
-  { id: 3, src: img3, category: "Character Art", title: "Character Scene 3" },
-  { id: 4, src: img4, category: "Line Art", title: "Line Art 1" },
-  { id: 5, src: img5, category: "Line Art", title: "Line Art 2" },
-  { id: 6, src: img6, category: "Character Art", title: "Character Scene 4" },
-  { id: 7, src: img7, category: "Character Art", title: "Character Scene 5" },
-  { id: 8, src: img8, category: "Character Art", title: "Character Scene 6" },
-  { id: 9, src: img9, category: "Character Art", title: "Character Scene 7" },
-  { id: 10, src: img10, category: "Character Art", title: "Character Scene 8" },
-  { id: 11, src: img11, category: "Line Art", title: "Line Art 3" },
-  { id: 12, src: img12, category: "Line Art", title: "Line Art 4" },
-  { id: 13, src: img13, category: "Line Art", title: "Line Art 5" },
-  { id: 14, src: img14, category: "Line Art", title: "Line Art 6" },
+  { 
+    id: 1,
+    lineArt: img4, // Line Art 1
+    fullArt: img1, // Character Scene 1
+    category: "Character Art",
+    title: "Character Scene 1"
+  },
+  {
+    id: 2,
+    lineArt: img5, // Line Art 2
+    fullArt: img2, // Character Scene 2
+    category: "Character Art",
+    title: "Character Scene 2"
+  },
+  {
+    id: 3,
+    lineArt: img11, // Line Art 3
+    fullArt: img3, // Character Scene 3
+    category: "Character Art",
+    title: "Character Scene 3"
+  },
+  {
+    id: 4,
+    lineArt: img12, // Line Art 4
+    fullArt: img6, // Character Scene 4
+    category: "Character Art",
+    title: "Character Scene 4"
+  },
+  {
+    id: 5,
+    lineArt: img13, // Line Art 5
+    fullArt: img7, // Character Scene 5
+    category: "Character Art",
+    title: "Character Scene 5"
+  },
+  {
+    id: 6,
+    lineArt: img14, // Line Art 6
+    fullArt: img8, // Character Scene 6
+    category: "Character Art",
+    title: "Character Scene 6"
+  }
 ];
 
-const categories = ["All", "Character Art", "Line Art"];
+const categories = ["All", "Character Art"];
 
 export default function PortfolioPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -47,16 +79,16 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-portfolio-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-portfolio-title">
             Portfolio
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             Take a peek at what we've worked on so far! Browse our collection of character art, book illustrations, and more.
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-6">
@@ -74,30 +106,19 @@ export default function PortfolioPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <RevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item) => (
-              <Card
-                key={item.id}
-                className="group overflow-hidden cursor-pointer hover-elevate transition-all"
-                onClick={() => setLightboxImage(item.src)}
-                data-testid={`portfolio-item-${item.id}`}
-              >
-                <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <p className="text-white font-semibold text-lg mb-1">{item.title}</p>
-                      <p className="text-white/80 text-sm">{item.category}</p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
+              <RevealItem key={item.id}>
+                <PortfolioItem
+                  lineArt={item.lineArt}
+                  fullArt={item.fullArt}
+                  title={item.title}
+                  category={item.category}
+                  onImageClick={(src) => setLightboxImage(src)}
+                />
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
 
           {filteredItems.length === 0 && (
             <div className="text-center py-20">

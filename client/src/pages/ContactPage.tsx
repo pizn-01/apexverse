@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Instagram, Send } from "lucide-react";
+import { Mail, Instagram, Send, MessageSquare } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactSubmissionSchema, type InsertContactSubmission } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import AnimatedHero from "@/components/layout/AnimatedHero";
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -43,16 +44,16 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-contact-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-contact-title">
             Contact Us
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             We look forward to hearing from you! Reach out with any questions or to discuss your project.
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">
@@ -68,7 +69,7 @@ export default function ContactPage() {
                   <CardHeader>
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                        <Mail className="h-6 w-6 text-primary" />
+                        <Mail className="h-6 w-6 icon-primary" />
                       </div>
                       <div>
                         <CardTitle>Email</CardTitle>
@@ -85,13 +86,63 @@ export default function ContactPage() {
                 <Card>
                   <CardHeader>
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                        <Instagram className="h-6 w-6 text-secondary" />
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                        <Instagram className="h-6 w-6 icon-primary" />
                       </div>
                       <div>
-                        <CardTitle>Instagram</CardTitle>
-                        <CardDescription className="text-base">
-                          Follow us for portfolio updates and behind-the-scenes content
+                        <CardTitle>Mark's Social Media</CardTitle>
+                        <CardDescription className="text-base space-y-2 mt-2">
+                          <a
+                            href="https://www.instagram.com/marnus644?igsh=MXd4Z2l2eW1pbnF5Zg%3D%3D&utm_source=qr"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <Instagram className="h-4 w-4 icon-default" />
+                            @marnus644
+                          </a>
+                          <a
+                            href="https://www.threads.com/@marnus644?igshid=NTc4MTIwNjQ2YQ=="
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <MessageSquare className="h-4 w-4 icon-default" />
+                            @marnus644
+                          </a>
+                        </CardDescription>
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                        <Instagram className="h-6 w-6 icon-secondary" />
+                      </div>
+                      <div>
+                        <CardTitle>Birdie's Social Media</CardTitle>
+                        <CardDescription className="text-base space-y-2 mt-2">
+                          <a
+                            href="https://www.instagram.com/birdiejamesauthor?igsh=ZzBjZ2lhc2E1ZGth"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <Instagram className="h-4 w-4" />
+                            @birdiejamesauthor
+                          </a>
+                          <a
+                            href="https://www.threads.com/@birdiejamesauthor?igshid=NTc4MTIwNjQ2YQ=="
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:underline"
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                            @birdiejamesauthor
+                          </a>
                         </CardDescription>
                       </div>
                     </div>
@@ -118,7 +169,7 @@ export default function ContactPage() {
                 {submitSuccess ? (
                   <div className="py-12 text-center" data-testid="success-message">
                     <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <Send className="h-8 w-8 text-primary" />
+                      <Send className="h-8 w-8 icon-primary" />
                     </div>
                     <h3 className="font-serif font-bold text-2xl mb-2">Message Sent!</h3>
                     <p className="text-muted-foreground mb-6">
@@ -136,7 +187,7 @@ export default function ContactPage() {
                           {form.formState.errors.root.message}
                         </div>
                       )}
-                      
+
                       <FormField
                         control={form.control}
                         name="name"
@@ -172,7 +223,12 @@ export default function ContactPage() {
                           <FormItem>
                             <FormLabel>Subject (Optional)</FormLabel>
                             <FormControl>
-                              <Input placeholder="What's this about?" {...field} data-testid="input-subject" />
+                              <Input
+                                placeholder="What's this about?"
+                                {...field}
+                                value={field.value ?? ""}
+                                data-testid="input-subject"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

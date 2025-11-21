@@ -2,6 +2,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import AnimatedHero from "@/components/layout/AnimatedHero";
+import { RevealGroup, RevealItem } from "@/components/layout/Reveal";
 
 const aLaCartePricing = [
   { service: "KDP/Ingram/B&N Creation/Management", price: "$25 per book per service" },
@@ -24,20 +26,21 @@ const aLaCartePricing = [
 export default function PricingPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-pricing-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-pricing-title">
             Pricing Guide
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             We try our best to be competitive but fair in our pricing strategy. Transparent pricing with flexible payment options.
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-8 mb-20">
+          <RevealGroup className="grid lg:grid-cols-3 gap-8 mb-20">
+            <RevealItem>
             <Card className="hover-elevate transition-all">
               <CardHeader>
                 <Badge variant="secondary" className="w-fit mb-2">Most Flexible</Badge>
@@ -63,7 +66,9 @@ export default function PricingPage() {
                 </Link>
               </CardContent>
             </Card>
+            </RevealItem>
 
+            <RevealItem>
             <Card className="hover-elevate transition-all border-primary shadow-lg">
               <CardHeader>
                 <Badge variant="default" className="w-fit mb-2">Best Value</Badge>
@@ -94,18 +99,20 @@ export default function PricingPage() {
                 </Link>
               </CardContent>
             </Card>
+            </RevealItem>
 
-            <Card className="hover-elevate transition-all">
+            <RevealItem>
+            <Card className="hover-elevate transition-all h-full flex flex-col">
               <CardHeader>
                 <Badge variant="secondary" className="w-fit mb-2">Complete Solution</Badge>
                 <CardTitle className="font-serif text-3xl">Full Service</CardTitle>
-                <div className="text-4xl font-bold text-primary mt-4">$2,500</div>
+                <div className="text-4xl font-bold text-primary mt-2">$2,500</div>
                 <div className="text-sm text-muted-foreground">per month</div>
                 <CardDescription className="text-base mt-2">
                   6-month minimum. Flexible payment schedules.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex-1 flex flex-col">
                 <ul className="space-y-2 text-sm text-muted-foreground mb-6">
                   <li>• Everything in Standard Kit</li>
                   <li>• Social Media Management</li>
@@ -126,14 +133,18 @@ export default function PricingPage() {
                 </Link>
               </CardContent>
             </Card>
-          </div>
+            </RevealItem>
+          </RevealGroup>
 
           <div>
-            <h2 className="font-serif font-bold text-3xl mb-8 text-center">À La Carte Pricing</h2>
+            <h2 className="font-serif font-bold text-3xl mb-2 text-center">À La Carte Pricing</h2>
+            <p className="text-center text-muted-foreground mb-8">
+              Due upfront — personalized payment plans available on orders over $999!
+            </p>
             <Card>
               <CardHeader>
                 <CardDescription className="text-base">
-                  Choose exactly what you need. All à la carte services are due upfront.
+                  Choose exactly what you need.
                 </CardDescription>
               </CardHeader>
               <CardContent>

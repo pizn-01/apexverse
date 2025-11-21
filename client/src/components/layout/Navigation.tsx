@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoLight from "@assets/IMG_1423_1762042786950.png";
 import logoDark from "@assets/IMG_1424_1762042786951.png";
@@ -41,6 +41,16 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
+  const toggleTheme = () => {
+    try {
+      const nowDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", nowDark ? "dark" : "light");
+      setIsDark(nowDark);
+    } catch (e) {
+      /* ignore */
+    }
+  };
+
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
@@ -48,7 +58,9 @@ export default function Navigation() {
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/95 backdrop-blur-lg border-b border-border shadow-sm" : "bg-background/80 backdrop-blur-sm"
+        scrolled
+          ? "bg-gradient-to-b from-[#031a2d]/95 to-[#1a0b2e]/90 backdrop-blur-lg border-b border-white/10 shadow-sm"
+          : "bg-gradient-to-b from-[#031a2d]/80 to-[#1a0b2e]/70 backdrop-blur-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
@@ -58,9 +70,9 @@ export default function Navigation() {
               <img 
                 src={isDark ? logoDark : logoLight}
                 alt="ApexVerse Logo" 
-                className="h-10 w-auto"
+                className="h-14 w-auto"
               />
-              <span className="text-2xl font-serif font-bold tracking-tight">ApexVerse</span>
+              <span className="text-2xl font-serif font-bold tracking-tight text-white"></span>
             </div>
           </Link>
 
@@ -72,8 +84,8 @@ export default function Navigation() {
                 data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`px-4 py-2 rounded-md font-medium text-sm transition-colors hover-elevate ${
                   location === link.href
-                    ? "text-primary bg-primary/5"
-                    : "text-foreground/80 hover:text-foreground"
+                    ? "text-white bg-white/10"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -81,12 +93,19 @@ export default function Navigation() {
             ))}
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden lg:flex items-center gap-3">
             <Button variant="default" size="default" asChild data-testid="button-get-started">
-              <Link href="/interest-form">
-                Get Started
-              </Link>
+              <Link href="/interest-form">Get Started</Link>
             </Button>
+
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-md hover-elevate active-elevate-2 text-white/90"
+              aria-label="Toggle theme"
+              data-testid="button-theme-toggle"
+            >
+              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
           </div>
 
           <button
@@ -101,7 +120,7 @@ export default function Navigation() {
       </div>
 
       {isOpen && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="lg:hidden border-t border-white/10 bg-[#071427]/95">
           <div className="px-6 py-4 space-y-1">
             {navLinks.map((link) => (
               <Link 
@@ -109,19 +128,27 @@ export default function Navigation() {
                 href={link.href}
                 className={`block w-full text-left px-4 py-3 rounded-md font-medium transition-colors hover-elevate ${
                   location === link.href
-                    ? "text-primary bg-primary/5"
-                    : "text-foreground/80"
+                    ? "text-white bg-white/10"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
             <div className="pt-4">
-              <Button variant="default" size="default" className="w-full" asChild data-testid="button-get-started-mobile">
-                <Link href="/interest-form">
-                  Get Started
-                </Link>
-              </Button>
+              <div className="flex items-center gap-3">
+                <Button variant="default" size="default" className="w-full" asChild data-testid="button-get-started-mobile">
+                  <Link href="/interest-form">Get Started</Link>
+                </Button>
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-md hover-elevate active-elevate-2 text-white/90"
+                  aria-label="Toggle theme"
+                  data-testid="button-theme-toggle-mobile"
+                >
+                  {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                </button>
+              </div>
             </div>
           </div>
         </div>

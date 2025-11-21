@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import AnimatedHero from "@/components/layout/AnimatedHero";
 import { CheckCircle2, FileText, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -6,16 +7,16 @@ import { Link } from "wouter";
 export default function PoliciesPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-policies-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-policies-title">
             Policies
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             Our commitment to quality, transparency, and client satisfaction
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-5xl mx-auto px-6">
@@ -77,6 +78,32 @@ export default function PoliciesPage() {
                     <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
                     <p className="text-muted-foreground">Confidentiality and privacy protections</p>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
+                  <Shield className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle className="font-serif text-3xl">Key Policy Points</CardTitle>
+                <CardDescription className="text-base mt-4">
+                  A concise summary of important terms for your convenience
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <h4 className="font-semibold mb-2">Payment Terms</h4>
+                  <p className="text-foreground/90 leading-relaxed">
+                    Invoices are issued prior to project commencement and payment is due upon receipt unless otherwise agreed in writing. <strong>But if your à la carte order exceeds $999, personalized payment plans are available upon request.</strong>
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Usage Rights</h4>
+                  <p className="text-foreground/90 leading-relaxed">
+                    Both commercial and non-commercial rights are free, but credit to ApexVerse is required wherever artwork or animation is used. If credit isn’t provided, a $36 commercial license fee per artwork or scene applies.
+                  </p>
                 </div>
               </CardContent>
             </Card>

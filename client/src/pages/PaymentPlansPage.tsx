@@ -1,21 +1,22 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DollarSign, Calendar, CreditCard } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AnimatedHero from "@/components/layout/AnimatedHero";
 import { Link } from "wouter";
 
 export default function PaymentPlansPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-payment-plans-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-payment-plans-title">
             Payment Plans
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             Flexible payment options for Standard Launch Kit and Full Service Contracts
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">

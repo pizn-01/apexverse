@@ -25,3 +25,34 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
+
+// Testimonials Schema
+export const testimonials = pgTable("testimonials", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  platform: text("platform").notNull(), // 'instagram' or 'x'
+  postUrl: text("post_url").notNull(),
+  authorName: text("author_name").notNull(),
+  authorHandle: text("author_handle"),
+  content: text("content").notNull(),
+  imageUrl: text("image_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertTestimonialSchema = createInsertSchema(testimonials).pick({
+  platform: true,
+  postUrl: true,
+  authorName: true,
+  authorHandle: true,
+  content: true,
+  imageUrl: true,
+}).extend({
+  platform: z.enum(['instagram', 'x'], {
+    errorMap: () => ({ message: "Platform must be 'instagram' or 'x'" })
+  }),
+  postUrl: z.string().url("Please enter a valid URL"),
+  authorName: z.string().min(1, "Author name is required"),
+  content: z.string().min(1, "Content is required"),
+});
+
+export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
+export type Testimonial = typeof testimonials.$inferSelect;

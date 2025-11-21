@@ -26,13 +26,13 @@ export default function InterestFormPage() {
             </CardHeader>
             <CardContent>
               <div className="bg-muted/50 rounded-lg p-8 text-center border-2 border-dashed border-border">
-                <ExternalLink className="h-12 w-12 text-primary mx-auto mb-4" />
+                <ExternalLink className="h-12 w-12 icon-primary mx-auto mb-4" />
                 <p className="text-lg font-medium mb-4">Google Interest Form</p>
                 <p className="text-sm text-muted-foreground mb-6">
                   Click the link below to access our comprehensive interest form where you can tell us all about your project.
                 </p>
                 <a
-                  href="https://forms.google.com"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLScWzNp1zbTIo6kKn3qsTmCpuLsdOL2Rbwmv_e9yyjBg50qQMQ/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover-elevate active-elevate-2 transition-all"
@@ -55,7 +55,7 @@ export default function InterestFormPage() {
             <CardContent>
               <div className="flex items-center gap-4 p-6 bg-card rounded-lg border border-card-border">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Mail className="h-6 w-6 text-primary" />
+                  <Mail className="h-6 w-6 icon-primary" />
                 </div>
                 <div>
                   <p className="font-medium mb-1">Email Us Directly</p>

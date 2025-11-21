@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Mail, Instagram } from "lucide-react";
+import { Mail, Instagram, MessageSquare } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,24 +13,65 @@ export default function Footer() {
             <p className="text-muted-foreground leading-relaxed text-sm">
               Just two creatives looking to make your dreams come true.
             </p>
-            <div className="flex gap-4 mt-6">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-md hover-elevate active-elevate-2"
-                aria-label="Instagram"
-                data-testid="link-instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
+            <div className="mt-6 space-y-4">
+              <div>
+                <p className="text-xs font-semibold text-muted-foreground mb-2">Mark</p>
+                <div className="flex gap-3">
+                  <a
+                    href="https://www.instagram.com/marnus644?igsh=MXd4Z2l2eW1pbnF5Zg%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-md hover-elevate active-elevate-2 transition-all"
+                    aria-label="Mark's Instagram"
+                    data-testid="link-mark-instagram"
+                  >
+                    <Instagram className="h-5 w-5 icon-default" />
+                  </a>
+                  <a
+                    href="https://www.threads.com/@marnus644?igshid=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-md hover-elevate active-elevate-2 transition-all"
+                    aria-label="Mark's Threads"
+                    data-testid="link-mark-threads"
+                  >
+                    <MessageSquare className="h-5 w-5 icon-default" />
+                  </a>
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-muted-foreground mb-2">Birdie</p>
+                <div className="flex gap-3">
+                  <a
+                    href="https://www.instagram.com/birdiejamesauthor?igsh=ZzBjZ2lhc2E1ZGth"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-md hover-elevate active-elevate-2 transition-all"
+                    aria-label="Birdie's Instagram"
+                    data-testid="link-birdie-instagram"
+                  >
+                    <Instagram className="h-5 w-5 icon-default" />
+                  </a>
+                  <a
+                    href="https://www.threads.com/@birdiejamesauthor?igshid=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-md hover-elevate active-elevate-2 transition-all"
+                    aria-label="Birdie's Threads"
+                    data-testid="link-birdie-threads"
+                  >
+                    <MessageSquare className="h-5 w-5" />
+                  </a>
+                </div>
+              </div>
               <a
                 href="mailto:contact@apexverse.com"
-                className="p-2 rounded-md hover-elevate active-elevate-2"
+                className="flex items-center gap-2 p-2 rounded-md hover-elevate active-elevate-2 transition-all w-fit"
                 aria-label="Email"
                 data-testid="link-email"
               >
-                <Mail className="h-5 w-5" />
+                <Mail className="h-5 w-5 icon-default" />
+                <span className="text-sm">contact@apexverse.com</span>
               </a>
             </div>
           </div>

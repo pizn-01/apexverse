@@ -1,20 +1,21 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import AnimatedHero from "@/components/layout/AnimatedHero";
 import { Clock, Palette, FileText, Users, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function TimeframesPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 py-20">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-timeframes-title">
+      <AnimatedHero heightClass="h-80">
+        <div className="max-w-4xl mx-auto px-6 text-center py-16">
+          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-4 text-white" data-testid="text-timeframes-title">
             Timeframes
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
             We understand that life comes at us fast, and sometimes services are needed ASAP! Here are our turnaround times.
           </p>
         </div>
-      </section>
+      </AnimatedHero>
 
       <section className="py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">
@@ -125,7 +126,7 @@ export default function TimeframesPage() {
                     <div className="flex gap-2 items-start">
                       <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                       <p className="text-sm text-muted-foreground">
-                        Upon Complete Payment of the Invoice for our services, all artwork will be sent to the client.
+                        Upon complete payment of the invoice for our services, all artwork, animations, and developments will be sent to the client. Communication will be open at all times between Birdie and the clients to ensure satisfaction with the work.
                       </p>
                     </div>
                   </div>
